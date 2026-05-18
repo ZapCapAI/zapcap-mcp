@@ -15,18 +15,40 @@ Ask your agent things like:
 
 The MCP exposes ZapCap's API as primitives. The LLM composes the workflow.
 
-## Install
-
-```bash
-# Requires Node.js >= 20
-npm install -g zapcap-mcp
-```
-
-Or run on demand via `npx zapcap-mcp` — no install needed.
-
 ## Configure
 
 Get an API key at [platform.zapcap.ai/dashboard/api-key](https://platform.zapcap.ai/dashboard/api-key).
+Requires Node.js >= 20. The package is invoked via `npx`, so no global install is needed.
+
+### Claude Code
+
+```bash
+claude mcp add zapcap -e ZAPCAP_API_KEY=your-key -- npx -y zapcap-mcp
+```
+
+Add `--scope user` to make it available across all projects (default is project-local).
+
+### Codex CLI
+
+```bash
+codex mcp add zapcap --env ZAPCAP_API_KEY=your-key -- npx -y zapcap-mcp
+```
+
+### Cursor
+
+Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "zapcap": {
+      "command": "npx",
+      "args": ["-y", "zapcap-mcp"],
+      "env": { "ZAPCAP_API_KEY": "your-zapcap-api-key" }
+    }
+  }
+}
+```
 
 ### Claude Desktop
 
@@ -39,9 +61,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
     "zapcap": {
       "command": "npx",
       "args": ["-y", "zapcap-mcp"],
-      "env": {
-        "ZAPCAP_API_KEY": "your-zapcap-api-key"
-      }
+      "env": { "ZAPCAP_API_KEY": "your-zapcap-api-key" }
     }
   }
 }
@@ -49,30 +69,26 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 
 Restart Claude Desktop. The `zapcap` tools will appear in the tool picker.
 
-### Cursor / Claude Code / other MCP hosts
-
-Use the same stdio command (`npx -y zapcap-mcp`) with `ZAPCAP_API_KEY` in the environment.
-
 ## Environment
 
-| Variable                | Required | Default                 | Notes                                          |
-| ----------------------- | -------- | ----------------------- | ---------------------------------------------- |
-| `ZAPCAP_API_KEY`        | yes      | —                       | Your ZapCap API key.                           |
-| `ZAPCAP_API_BASE_URL`   | no       | `https://api.zapcap.ai` | Override for staging or self-hosted gateways.  |
+| Variable              | Required | Default                 | Notes                                         |
+| --------------------- | -------- | ----------------------- | --------------------------------------------- |
+| `ZAPCAP_API_KEY`      | yes      | —                       | Your ZapCap API key.                          |
+| `ZAPCAP_API_BASE_URL` | no       | `https://api.zapcap.ai` | Override for staging or self-hosted gateways. |
 
 ## Tools
 
-| Tool                     | What it does                                                             |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `upload_video_by_url`    | Upload a video from a public URL → returns `videoId`.                    |
-| `upload_video_from_path` | Stream a local video file (absolute path) to ZapCap → returns `videoId`. |
-| `list_templates`         | List all caption templates available to the account.                     |
-| `get_user_balance`       | Pre-flight check for remaining USD credit balance.                       |
+| Tool                     | What it does                                                                                                                                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `upload_video_by_url`    | Upload a video from a public URL → returns `videoId`.                                                                                                                                                                                 |
+| `upload_video_from_path` | Stream a local video file (absolute path) to ZapCap → returns `videoId`.                                                                                                                                                              |
+| `list_templates`         | List all caption templates available to the account.                                                                                                                                                                                  |
+| `get_user_balance`       | Pre-flight check for remaining USD credit balance.                                                                                                                                                                                    |
 | `create_video_task`      | Start a captioning/render task. Supports `transcriptTaskId` (fan-out), bring-your-own `transcript`, `dictionary` (term-biasing), `renderOptions`, `exportSettings`, `transcribeSettings` (b-roll), webhook `notification`, and `ttl`. |
-| `get_video_task`         | One-shot task status check.                                              |
-| `wait_for_task`          | Poll a task with exponential backoff until it's done.                    |
-| `update_transcript`      | Edit a transcript before approval (spelling fixes, emoji additions).     |
-| `approve_transcript`     | Unblock rendering on a manually-reviewed transcript.                     |
+| `get_video_task`         | One-shot task status check.                                                                                                                                                                                                           |
+| `wait_for_task`          | Poll a task with exponential backoff until it's done.                                                                                                                                                                                 |
+| `update_transcript`      | Edit a transcript before approval (spelling fixes, emoji additions).                                                                                                                                                                  |
+| `approve_transcript`     | Unblock rendering on a manually-reviewed transcript.                                                                                                                                                                                  |
 
 ### The fan-out pattern (5 languages / 5 templates)
 
