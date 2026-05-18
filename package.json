@@ -1,0 +1,54 @@
+{
+  "name": "zapcap-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for the ZapCap video captioning API. Lets agents transcribe, caption, translate and render videos via api.zapcap.ai.",
+  "license": "MIT",
+  "author": "ZapCap",
+  "homepage": "https://github.com/ZapCapAI/zapcap-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZapCapAI/zapcap-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "zapcap",
+    "captions",
+    "subtitles",
+    "video",
+    "ai"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "zapcap-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "undici": "^6.21.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.6"
+  }
+}
