@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ZapCapAI/zapcap-mcp",
+  "title": "ZapCap",
+  "description": "Caption, translate and render videos with burned-in animated subtitles using the ZapCap API.",
+  "version": "0.1.1",
+  "websiteUrl": "https://zapcap.ai/api/",
+  "repository": {
+    "url": "https://github.com/ZapCapAI/zapcap-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "zapcap-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ZAPCAP_API_KEY",
+          "description": "ZapCap API key from https://platform.zapcap.ai/dashboard/api-key",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

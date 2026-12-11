@@ -52,7 +52,7 @@ async function main() {
   const client = new ZapCapClient(config);
 
   const server = new McpServer(
-    { name: "zapcap-mcp", version: "0.1.0" },
+    { name: "zapcap-mcp", version: "0.1.1" },
     {
       instructions: [
         "ZapCap MCP server. Use these tools to caption, translate and render videos via the ZapCap API.",
