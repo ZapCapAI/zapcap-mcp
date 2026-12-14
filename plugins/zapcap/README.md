@@ -6,6 +6,7 @@ Caption videos, translate their captions into other languages and cut long video
 
 - **The ZapCap MCP server**, ZapCap's hosted connector at `https://platform.zapcap.ai/mcp/directory`, reached over HTTPS. Its tools add a video from a public link, list caption styles, caption a video, translate captions into up to 20 languages, find the best clips in a long video and render them as shorts, wait for renders, read and fix a transcript, and show the account's API credit.
 - **A `videos` skill** that tells Claude the order of the tool calls, how to reuse one transcript for several languages, styles or clips (so it isn't paid for twice), and what each job costs.
+- **An `api-integration` skill** for when Claude writes code in your project that calls the ZapCap REST API (`https://api.zapcap.ai`): the request flow for uploads, caption tasks, translations, clips and webhooks, the field names, and the mistakes that cost money or get a 400.
 
 The plugin runs no code on your computer. Videos are processed by ZapCap, not locally.
 
