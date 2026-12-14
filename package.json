@@ -1,7 +1,8 @@
 {
   "name": "zapcap-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Model Context Protocol server for the ZapCap video captioning API. Lets agents transcribe, caption, translate and render videos via api.zapcap.ai.",
+  "mcpName": "ai.zapcap/zapcap",
   "license": "MIT",
   "author": "ZapCap",
   "homepage": "https://github.com/ZapCapAI/zapcap-mcp",

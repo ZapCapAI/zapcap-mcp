@@ -113,7 +113,8 @@ export const TranscribeSettingsSchema = z
 export const AutoCutSettingsSchema = z
   .object({
     silenceRemoval: z.number().min(0).max(1).optional(),
-    disfluencyRemoval: z.boolean().optional(),
+    // No disfluencyRemoval: the API accepts it but the renderer never cuts
+    // filler words, so it did nothing.
   })
   .strict();
 

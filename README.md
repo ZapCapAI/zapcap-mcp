@@ -88,6 +88,7 @@ Restart Claude Desktop. The `zapcap` tools will appear in the tool picker.
 | `get_video_task`         | One-shot task status check.                                                                                                                                                                                                           |
 | `wait_for_task`          | Poll a task with exponential backoff until it's done.                                                                                                                                                                                 |
 | `update_transcript`      | Edit a transcript before approval (spelling fixes, emoji additions).                                                                                                                                                                  |
+| `edit_video`             | Change a finished video's style, caption position, size or colours, b-roll, silence cuts, language or aspect ratio, and render a new copy from the same transcript. `dryRun: true` reads the current settings for free.               |
 | `approve_transcript`     | Unblock rendering on a manually-reviewed transcript.                                                                                                                                                                                  |
 
 ### The fan-out pattern (5 languages / 5 templates)
