@@ -29,6 +29,20 @@ claude mcp add --transport http zapcap https://platform.zapcap.ai/mcp
 Setup for each assistant: [AI assistants guide](https://platform.zapcap.ai/docs/guides/ai-assistants/).
 The server is listed in the official MCP Registry as `ai.zapcap/zapcap`.
 
+### Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace. The `zapcap` plugin adds the
+hosted connector (the edition without dubbing and edits, `https://platform.zapcap.ai/mcp/directory`)
+together with a `videos` skill that tells Claude the order of the calls, how to reuse one
+transcript for several languages, styles or clips, and what each job costs.
+
+```bash
+claude plugin marketplace add ZapCapAI/zapcap-mcp
+claude plugin install zapcap@zapcap
+```
+
+Then run `/mcp`, pick the ZapCap server and sign in. See [plugins/zapcap](plugins/zapcap/README.md).
+
 Use this package instead when you want to run the server yourself, send a file by its local
 path (`upload_video_from_path`), or your MCP host only starts local (stdio) servers.
 
