@@ -22,6 +22,9 @@ Claude, ChatGPT, Cursor, VS Code or Claude Code and sign in with your ZapCap acc
 there is no API key to paste. It adds dubbing (`dub_video`), short clips from a long video
 (`make_clips`) and an upload page for files on your device (`create_upload_link`).
 
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_ZapCap-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522zapcap%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fplatform.zapcap.ai%252Fmcp%2522%257D)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=zapcap&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLnphcGNhcC5haS9tY3AifQ%3D%3D)
+
 ```bash
 claude mcp add --transport http zapcap https://platform.zapcap.ai/mcp
 ```
