@@ -1,0 +1,22 @@
+{
+  "name": "zapcap",
+  "displayName": "ZapCap",
+  "version": "1.0.0",
+  "description": "Caption videos with animated subtitles, translate the captions into up to 20 languages, and cut captioned shorts from long videos with ZapCap.",
+  "author": {
+    "name": "ZapCap",
+    "url": "https://zapcap.ai"
+  },
+  "homepage": "https://platform.zapcap.ai/docs/guides/ai-assistants/",
+  "repository": "https://github.com/ZapCapAI/zapcap-mcp",
+  "license": "MIT",
+  "keywords": ["video", "captions", "subtitles", "translation", "shorts", "clips"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://platform.zapcap.ai/docs/guides/ai-assistants/",
+  "supportUrl": "https://zapcap.ai/contact",
+  "privacyPolicyUrl": "https://zapcap.ai/privacy-policy",
+  "termsOfServiceUrl": "https://zapcap.ai/terms-of-service",
+  "network": {
+    "hosts": ["platform.zapcap.ai"]
+  }
+}

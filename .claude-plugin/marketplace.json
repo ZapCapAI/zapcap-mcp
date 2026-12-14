@@ -1,0 +1,15 @@
+{
+  "name": "zapcap",
+  "description": "ZapCap's plugins for Claude",
+  "owner": {
+    "name": "ZapCap",
+    "url": "https://zapcap.ai"
+  },
+  "plugins": [
+    {
+      "name": "zapcap",
+      "source": "./plugins/zapcap",
+      "description": "Caption videos with animated subtitles, translate the captions and cut captioned shorts from long videos."
+    }
+  ]
+}
