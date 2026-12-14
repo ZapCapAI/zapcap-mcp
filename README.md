@@ -15,9 +15,28 @@ Ask your agent things like:
 
 The MCP exposes ZapCap's API as primitives. The LLM composes the workflow.
 
+## Hosted connector (nothing to install)
+
+ZapCap also runs a hosted MCP server at `https://platform.zapcap.ai/mcp`. Add that URL to
+Claude, ChatGPT, Cursor, VS Code or Claude Code and sign in with your ZapCap account, so
+there is no API key to paste. It adds dubbing (`dub_video`), short clips from a long video
+(`make_clips`) and an upload page for files on your device (`create_upload_link`).
+
+```bash
+claude mcp add --transport http zapcap https://platform.zapcap.ai/mcp
+```
+
+Setup for each assistant: [AI assistants guide](https://platform.zapcap.ai/docs/guides/ai-assistants/).
+The server is listed in the official MCP Registry as `ai.zapcap/zapcap`.
+
+Use this package instead when you want to run the server yourself, send a file by its local
+path (`upload_video_from_path`), or your MCP host only starts local (stdio) servers.
+
 ## Configure
 
-Get an API key at [platform.zapcap.ai/dashboard/api-key](https://platform.zapcap.ai/dashboard/api-key).
+API access comes with ZapCap's Pro, Agency+ and Scale plans, and videos are charged to your
+API credit ([prices](https://platform.zapcap.ai/docs/billing/)).
+Copy your API key from [platform.zapcap.ai/dashboard/api-key](https://platform.zapcap.ai/dashboard/api-key).
 Requires Node.js >= 20. The package is invoked via `npx`, so no global install is needed.
 
 ### Claude Code
