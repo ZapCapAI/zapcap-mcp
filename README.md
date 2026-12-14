@@ -37,7 +37,8 @@ The server is listed in the official MCP Registry as `ai.zapcap/zapcap`.
 This repository is also a Claude Code plugin marketplace. The `zapcap` plugin adds the
 hosted connector (the edition without dubbing and edits, `https://platform.zapcap.ai/mcp/directory`)
 together with a `videos` skill that tells Claude the order of the calls, how to reuse one
-transcript for several languages, styles or clips, and what each job costs.
+transcript for several languages, styles or clips, and what each job costs, and an
+`api-integration` skill for when Claude writes code that calls the ZapCap REST API.
 
 ```bash
 claude plugin marketplace add ZapCapAI/zapcap-mcp

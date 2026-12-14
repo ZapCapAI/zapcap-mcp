@@ -1,7 +1,7 @@
 {
   "name": "zapcap",
   "displayName": "ZapCap",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Caption videos with animated subtitles, translate the captions into up to 20 languages, and cut captioned shorts from long videos with ZapCap.",
   "author": {
     "name": "ZapCap",
@@ -17,6 +17,6 @@
   "privacyPolicyUrl": "https://zapcap.ai/privacy-policy",
   "termsOfServiceUrl": "https://zapcap.ai/terms-of-service",
   "network": {
-    "hosts": ["platform.zapcap.ai"]
+    "hosts": ["platform.zapcap.ai", "api.zapcap.ai"]
   }
 }
