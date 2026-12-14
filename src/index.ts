@@ -14,6 +14,7 @@ import { register as registerGetVideoTask } from "./tools/get-video-task.js";
 import { register as registerWaitForTask } from "./tools/wait-for-task.js";
 import { register as registerUpdateTranscript } from "./tools/update-transcript.js";
 import { register as registerApproveTranscript } from "./tools/approve-transcript.js";
+import { register as registerEditVideo } from "./tools/edit-video.js";
 
 interface ToolDefinition {
   name: string;
@@ -52,7 +53,7 @@ async function main() {
   const client = new ZapCapClient(config);
 
   const server = new McpServer(
-    { name: "zapcap-mcp", version: "0.1.0" },
+    { name: "zapcap-mcp", version: "0.2.0" },
     {
       instructions: [
         "ZapCap MCP server. Use these tools to caption, translate and render videos via the ZapCap API.",
@@ -62,6 +63,9 @@ async function main() {
         "  2. list_templates() -> pick a templateId",
         "  3. create_video_task(videoId, templateId, autoApprove=true, ...) -> taskId",
         "  4. wait_for_task(videoId, taskId) -> downloadUrl",
+        "",
+        "Change a finished video (style, position, size, colours, b-roll, language, aspect ratio) without re-transcribing:",
+        "  edit_video(videoId, taskId, dryRun=true) -> current settings (free), then edit_video(..., changes) -> new taskId -> wait_for_task.",
         "",
         "Fan-out flow (caption one video in N languages or N templates) — IMPORTANT, avoids re-transcription:",
         "  1. create_video_task(videoId, templateId, language=source) -> taskA",
@@ -82,6 +86,7 @@ async function main() {
     registerWaitForTask(client),
     registerUpdateTranscript(client),
     registerApproveTranscript(client),
+    registerEditVideo(client),
   ];
 
   for (const tool of tools) {
